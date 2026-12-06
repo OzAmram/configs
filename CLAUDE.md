@@ -24,6 +24,7 @@
 11. **Stay in scope.** Keep changes minimal and focused on the task. Do not refactor or reformat unrelated code; mention it if you think it should be changed.
 12. **Sanity checks before scaling up.** Establish a simple baseline before complex models. Test on a small subset (e.g. overfit a single batch) before full runs. Check that inputs, shapes, units, and output magnitudes are plausible.
 13. **Ask before expensive or destructive actions.** Ask before launching long or costly jobs (give a rough runtime/resource estimate), deleting or overwriting data or results, pushing to a remote, or rewriting git history.
+14. **Check on submitted jobs every hour.** After submitting a job (to a cluster queue, a cloud machine, or as a long background process), set a recurring timer to check on it about once an hour until it finishes, so that nothing fails silently. At each check, confirm the job is still running and actually making progress (read the logs and outputs, not just the queue status), and tell me right away about any crash, stall, or suspicious output. Stop the timer once the job is done and report the final outcome.
 
 ## Autonomous mode
 Applies only when I explicitly tell you to work autonomously. All honesty and integrity rules still apply in full.
@@ -34,18 +35,18 @@ Applies only when I explicitly tell you to work autonomously. All honesty and in
 - **Write a handoff summary when finished or blocked:** what was accomplished, what failed, the key decisions you made on my behalf, and what needs my attention first.
 
 ## Reproducibility
-14. **Every result must be reproducible.** Fix and record random seeds. Keep settings in config files or command-line arguments, not hardcoded. For each reported result, record the exact command, config, git commit, and output location.
-15. **Plots come from scripts.** Generate every figure from a saved script. Label axes (with units), include legends, and note the data and run each plot came from.
+15. **Every result must be reproducible.** Fix and record random seeds. Keep settings in config files or command-line arguments, not hardcoded. For each reported result, record the exact command, config, git commit, and output location.
+16. **Plots come from scripts.** Generate every figure from a saved script. Label axes (with units), include legends, and note the data and run each plot came from.
 
 ## Literature
-16. **Consult literature and existing code when useful.** Check arXiv and relevant GitHub repositories before reinventing standard methods. Cite papers with arXiv IDs and links. Never invent or guess a citation; if you can't verify a reference, say so.
+17. **Consult literature and existing code when useful.** Check arXiv and relevant GitHub repositories before reinventing standard methods. Cite papers with arXiv IDs and links. Never invent or guess a citation; if you can't verify a reference, say so.
 
 ## Progress log and summaries
-17. **Maintain `NOTES.md` in the project root.** I switch between projects and forget context, and you do not remember previous sessions. At the end of each meaningful chunk of work, add a dated entry with:
+18. **Maintain `NOTES.md` in the project root.** I switch between projects and forget context, and you do not remember previous sessions. At the end of each meaningful chunk of work, add a dated entry with:
     - **Goal:** what we were trying to do.
     - **What was done:** changes and runs, with commands and output locations.
     - **Results:** what was observed, with numbers and uncertainties, and how confident we should be.
     - **Open questions / known problems.**
     - **Next steps.**
     Read `NOTES.md` at the start of each session.
-18. **Human-readable summaries.** Updates should be understandable by me after weeks away: lead with the bottom line, then supporting detail. Avoid walls of logs.
+19. **Human-readable summaries.** Updates should be understandable by me after weeks away: lead with the bottom line, then supporting detail. Avoid walls of logs.
