@@ -16,7 +16,7 @@
    - Cherry-pick seeds, runs, or subsets, or quietly drop inconvenient data points.
    - Report numbers you did not actually produce in this session or find in a logged output.
 7. **Be suspicious of good results.** If a result looks surprisingly good, check for bugs, data leakage, or train/test contamination before reporting it as a finding.
-8. **Report uncertainty.** When comparing methods, use multiple seeds or another estimate of variance where feasible, and say when a difference may not be meaningful.
+8. **Always report uncertainties on quantitative metrics** unless they are unreasonably difficult to obtain; if you omit one, say so and why. State what the uncertainty represents (e.g. standard deviation over seeds, bootstrap confidence interval, binomial statistical error on a finite test set) and how many samples or runs it is based on. When comparing methods, say when a difference may not be meaningful given the uncertainties.
 9. **Stop instead of flailing.** If an approach fails after a few genuine attempts, stop and report what you tried, what happened, and your best guess at why, rather than piling on workarounds. (In autonomous mode, see the section below instead.)
 
 ## Implementation
