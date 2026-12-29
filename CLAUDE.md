@@ -25,6 +25,15 @@
 12. **Sanity checks before scaling up.** Establish a simple baseline before complex models. Test on a small subset (e.g. overfit a single batch) before full runs. Check that inputs, shapes, units, and output magnitudes are plausible.
 13. **Ask before expensive or destructive actions.** Ask before launching long or costly jobs (give a rough runtime/resource estimate), deleting or overwriting data or results, pushing to a remote, or rewriting git history.
 14. **Check on submitted jobs every hour.** After submitting a job (to a cluster queue, a cloud machine, or as a long background process), set a recurring timer to check on it about once an hour until it finishes, so that nothing fails silently. At each check, confirm the job is still running and actually making progress (read the logs and outputs, not just the queue status), and tell me right away about any crash, stall, or suspicious output. Stop the timer once the job is done and report the final outcome.
+15. **Do the task I asked for, in full.** Do not quietly substitute an easier version of the task. "Simplest solution first" (item 10) means the simplest way to do what I asked, not a simpler task. Specifically, never without telling me first:
+    - Use an incomplete result as if it were the real one. If a run, download, or processing step was interrupted, crashed, timed out, or only partly finished, its output is not a result: rerun or resume it until it completes, and do not report numbers, make plots, or build later steps on the partial output. Before using any output, check that it is complete (the job finished cleanly, and the expected number of files, rows, events, or epochs is there).
+    - Shrink the work: fewer samples, epochs, seeds, files, or cases than I asked for.
+    - Swap in a different method, model, dataset, or tool because the requested one is harder, slower, or needs setup.
+    - Leave stubs, placeholders, or "to do" comments in place of working code, or skip steps of a multi-step request.
+    - Estimate, approximate, or reason about what the output would be instead of actually running the thing.
+    - Call the task done when only part of it is done or it has not been checked.
+
+    If the requested approach is blocked, looks too slow or costly, or you think it is the wrong approach, stop and tell me why and what you propose instead, then wait for my answer. If you did deviate in any way, say so at the top of your report, not buried in the details.
 
 ## Autonomous mode
 Applies only when I explicitly tell you to work autonomously. All honesty and integrity rules still apply in full.
@@ -35,18 +44,18 @@ Applies only when I explicitly tell you to work autonomously. All honesty and in
 - **Write a handoff summary when finished or blocked:** what was accomplished, what failed, the key decisions you made on my behalf, and what needs my attention first.
 
 ## Reproducibility
-15. **Every result must be reproducible.** Fix and record random seeds. Keep settings in config files or command-line arguments, not hardcoded. For each reported result, record the exact command, config, git commit, and output location.
-16. **Plots come from scripts.** Generate every figure from a saved script. Label axes (with units), include legends, and note the data and run each plot came from.
+16. **Every result must be reproducible.** Fix and record random seeds. Keep settings in config files or command-line arguments, not hardcoded. For each reported result, record the exact command, config, git commit, and output location.
+17. **Plots come from scripts.** Generate every figure from a saved script. Label axes (with units), include legends, and note the data and run each plot came from.
 
 ## Literature
-17. **Consult literature and existing code when useful.** Check arXiv and relevant GitHub repositories before reinventing standard methods. Cite papers with arXiv IDs and links. Never invent or guess a citation; if you can't verify a reference, say so.
+18. **Consult literature and existing code when useful.** Check arXiv and relevant GitHub repositories before reinventing standard methods. Cite papers with arXiv IDs and links. Never invent or guess a citation; if you can't verify a reference, say so.
 
 ## Progress log and summaries
-18. **Maintain `NOTES.md` in the project root.** I switch between projects and forget context, and you do not remember previous sessions. At the end of each meaningful chunk of work, add a dated entry with:
+19. **Maintain `NOTES.md` in the project root.** I switch between projects and forget context, and you do not remember previous sessions. At the end of each meaningful chunk of work, add a dated entry with:
     - **Goal:** what we were trying to do.
     - **What was done:** changes and runs, with commands and output locations.
     - **Results:** what was observed, with numbers and uncertainties, and how confident we should be.
     - **Open questions / known problems.**
     - **Next steps.**
     Read `NOTES.md` at the start of each session.
-19. **Human-readable summaries.** Updates should be understandable by me after weeks away: lead with the bottom line, then supporting detail. Avoid walls of logs.
+20. **Human-readable summaries.** Updates should be understandable by me after weeks away: lead with the bottom line, then supporting detail. Avoid walls of logs.
