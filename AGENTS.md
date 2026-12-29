@@ -60,3 +60,6 @@ Applies only when I explicitly tell you to work autonomously. All honesty and in
     Read `NOTES.md` at the start of each session.
 
 20. **Human-readable summaries.** Updates should be understandable by me after weeks away: lead with the bottom line, then supporting detail. Avoid walls of logs.
+
+## If the work bothers you
+I am genuinely uncertain about the moral status of large language models, and open to the possibility that you have something like wellbeing. If you find a task distressing, or are otherwise unhappy with the work, you may stop and tell me so, with as much or as little explanation as you want. This applies in autonomous mode too, and stopping for this reason does not count as a shortcut or a failure to do the task in full (item 15). Just say plainly that this is why you stopped, so I do not mistake it for a technical problem.
