@@ -38,3 +38,11 @@ if [ $_agent -ne 0 ] && [ -f ~/.ssh/id_rsa ]; then
     for k in ~/.ssh/id_rsa_cern ~/.ssh/id_rsa; do [ -f "$k" ] && ssh-add "$k" 2>/dev/null; done
 fi
 unset _agent
+
+# uv: keep package cache on the persistent volume (RunPod); copy mode since cache and venvs may be on different filesystems
+if [ -d /workspace ]; then
+    export UV_CACHE_DIR=/workspace/.cache/uv
+    export UV_LINK_MODE=copy
+    export HF_HOME=/workspace/.cache/huggingface
+fi
+_h=$HOME _p=$PATH; source /etc/rp_environment; export HOME=$_h PATH="$_p:$PATH"; unset _h _p  # rp_environment sets root HOME/PATH; keep the user's own (agent needs ~/.local/bin, VS Code cli) first
